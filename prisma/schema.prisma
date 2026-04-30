@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Room {
+  id                String   @id @default(cuid())
+  slug              String?  @unique
+  name              String
+  hostName          String
+  currentTrackId    String?
+  currentStartedAt  BigInt?
+  currentPaused     Boolean  @default(false)
+  currentPausedAt   BigInt?
+  createdAt         DateTime @default(now())
+  queue             QueueItem[]
+  messages          ChatMessage[]
+}
+
+model QueueItem {
+  id        String   @id @default(cuid())
+  roomId    String
+  room      Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  trackId   String
+  title     String
+  artist    String
+  album     String
+  duration  Int
+  coverArt  String?
+  addedBy   String
+  addedAt   DateTime @default(now())
+  position  Int
+
+  @@index([roomId, position])
+}
+
+model ChatMessage {
+  id     String   @id @default(cuid())
+  roomId String
+  room   Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  name   String
+  text   String
+  sentAt DateTime @default(now())
+
+  @@index([roomId, sentAt])
+}

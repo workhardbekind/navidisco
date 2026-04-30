@@ -1,0 +1,15 @@
+services:
+  navidisco:
+    build: .
+    ports:
+      - "6969:6969"
+    env_file:
+      - .env.local
+    environment:
+      DATABASE_URL: "file:/data/navidisco.db"
+    volumes:
+      - navidisco-data:/data
+    restart: unless-stopped
+
+volumes:
+  navidisco-data:

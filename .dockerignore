@@ -1,0 +1,14 @@
+node_modules
+.next
+dist
+*.db
+*.db-journal
+.git
+.gitignore
+README.md
+src/generated
+.dockerignore
+Dockerfile
+docker-compose.yml
+.vscode
+.idea
